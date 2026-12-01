@@ -4,10 +4,10 @@
   "private": true,
   "main": "lib/index.js",
   "engines": {
-    "node": "20"
+    "node": "24"
   },
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=lib/index.js --external:firebase-admin --external:firebase-functions",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=lib/index.js --external:firebase-admin --external:firebase-functions",
     "typecheck": "tsc --noEmit",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log --only pollWeather"
