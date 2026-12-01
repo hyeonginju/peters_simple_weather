@@ -15,13 +15,19 @@ SkyCondition skyConditionFromCode(String code) {
   }
 }
 
+/// PTY 코드 → 강수형태. 단기예보는 0~4, 초단기실황/초단기예보는 0~3과 5~7을 쓴다
+/// (5 빗방울, 6 빗방울눈날림, 7 눈날림). 5~7을 빠뜨리면 눈날림이 '강수 없음'으로
+/// 떨어져 눈이 오는데도 맑음/흐림 아이콘이 떴다 — 가까운 형태로 묶어 표시한다.
 PrecipitationType precipitationTypeFromCode(String code) {
   switch (code) {
     case '1':
+    case '5':
       return PrecipitationType.rain;
     case '2':
+    case '6':
       return PrecipitationType.rainAndSnow;
     case '3':
+    case '7':
       return PrecipitationType.snow;
     case '4':
       return PrecipitationType.shower;
@@ -54,6 +60,8 @@ class HourlyForecastDraft {
   SkyCondition? sky;
   PrecipitationType? precipitationType;
   double? precipitationAmount;
+  /// SNO(1시간 신적설, cm).
+  double? snowAmount;
   int? precipitationProbability;
 
   HourlyForecastDraft({required this.time});

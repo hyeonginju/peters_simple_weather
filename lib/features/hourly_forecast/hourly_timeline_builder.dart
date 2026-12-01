@@ -23,6 +23,7 @@ List<HourlyTimelineEntry> buildHourlyTimeline({
       precipitationType: snapshot.precipitationType,
       precipitationAmount: snapshot.precipitationAmount,
       precipitationProbability: snapshot.precipitationProbability,
+      snowAmount: snapshot.snowAmount,
     ),
     for (final hour in upcoming)
       HourlyTimelineEntry(
@@ -33,6 +34,7 @@ List<HourlyTimelineEntry> buildHourlyTimeline({
         precipitationType: hour.precipitationType,
         precipitationAmount: hour.precipitationAmount,
         precipitationProbability: hour.precipitationProbability,
+        snowAmount: hour.snowAmount,
       ),
   ];
 }

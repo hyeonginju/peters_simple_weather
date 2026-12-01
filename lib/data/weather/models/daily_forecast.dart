@@ -17,6 +17,9 @@ class DailyForecast {
   /// 채우고, 중기예보(D+4~)는 강수량 수치를 제공하지 않아 null(화면에서 '–').
   final double? precipTotalMm;
 
+  /// 하루 예상 적설(cm). 강수량과 같은 이유로 단기예보 구간만 채우고 중기는 null.
+  final double? snowTotalCm;
+
   final SkyCondition? sky;
   final PrecipitationType? precipitationType;
 
@@ -28,6 +31,7 @@ class DailyForecast {
     this.amPop,
     this.pmPop,
     this.precipTotalMm,
+    this.snowTotalCm,
     this.sky,
     this.precipitationType,
   });
@@ -41,6 +45,7 @@ class DailyForecast {
         amPop: (json['amPop'] as num?)?.toInt(),
         pmPop: (json['pmPop'] as num?)?.toInt(),
         precipTotalMm: (json['precipTotalMm'] as num?)?.toDouble(),
+        snowTotalCm: (json['snowTotalCm'] as num?)?.toDouble(),
         sky: json['sky'] == null ? null : SkyCondition.values.byName(json['sky'] as String),
         precipitationType: json['precipitationType'] == null
             ? null
@@ -55,6 +60,7 @@ class DailyForecast {
         'amPop': amPop,
         'pmPop': pmPop,
         'precipTotalMm': precipTotalMm,
+        'snowTotalCm': snowTotalCm,
         'sky': sky?.name,
         'precipitationType': precipitationType?.name,
       };

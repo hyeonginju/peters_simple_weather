@@ -156,6 +156,7 @@ class WeatherRepository {
         precipitationAmount: fallback.precipitationAmount,
         precipitationProbability: fallback.precipitationProbability,
         todayPrecipitationTotal: precipitationTotal,
+        snowAmount: fallback.snowAmount,
         humidity: humidity,
         airQuality: airQuality,
       );
@@ -167,6 +168,7 @@ class WeatherRepository {
         precipitationAmount: fallback.precipitationAmount,
         precipitationProbability: fallback.precipitationProbability,
         todayPrecipitationTotal: precipitationTotal,
+        snowAmount: fallback.snowAmount,
         airQuality: airQuality,
       );
     }

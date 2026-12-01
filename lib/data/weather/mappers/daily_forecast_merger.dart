@@ -48,6 +48,7 @@ List<DailyForecast> groupDailyFromHourly(List<HourlyForecast> hourly, DateTime n
         amPop: _maxPop(byDate[date]!.where((h) => h.time.hour < 12)),
         pmPop: _maxPop(byDate[date]!.where((h) => h.time.hour >= 12)),
         precipTotalMm: byDate[date]!.fold<double>(0.0, (sum, h) => sum + h.precipitationAmount),
+        snowTotalCm: byDate[date]!.fold<double>(0.0, (sum, h) => sum + h.snowAmount),
         sky: byDate[date]!.first.sky,
         precipitationType: _mostSevere(byDate[date]!.map((h) => h.precipitationType)),
       ),

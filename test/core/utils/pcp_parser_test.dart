@@ -31,4 +31,22 @@ void main() {
       expect(parsePrecipitationAmount(''), 0.0);
     });
   });
+
+  group('parseSnowAmount', () {
+    test('적설없음 → 0.0', () {
+      expect(parseSnowAmount('적설없음'), 0.0);
+    });
+
+    test('"0.5cm 미만" → 경계의 절반 0.25', () {
+      expect(parseSnowAmount('0.5cm 미만'), 0.25);
+    });
+
+    test('"1.0cm" → 1.0', () {
+      expect(parseSnowAmount('1.0cm'), 1.0);
+    });
+
+    test('"5.0cm 이상" → 5.0', () {
+      expect(parseSnowAmount('5.0cm 이상'), 5.0);
+    });
+  });
 }

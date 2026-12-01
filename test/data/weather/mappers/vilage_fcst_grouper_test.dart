@@ -22,6 +22,19 @@ void main() {
     expect(drafts.first.precipitationAmount, 0.0);
   });
 
+  test('SNO(1시간 신적설)는 cm로 파싱되어 snowAmount에 들어감', () {
+    final items = [
+      const KmaForecastItem(category: 'TMP', fcstDate: '20261201', fcstTime: '0900', fcstValue: '-2'),
+      const KmaForecastItem(category: 'PTY', fcstDate: '20261201', fcstTime: '0900', fcstValue: '3'),
+      const KmaForecastItem(category: 'SNO', fcstDate: '20261201', fcstTime: '0900', fcstValue: '1.0cm'),
+    ];
+
+    final drafts = groupVilageFcstItems(items);
+
+    expect(drafts.first.precipitationType, PrecipitationType.snow);
+    expect(drafts.first.snowAmount, 1.0);
+  });
+
   test('알 수 없는 category는 무시됨', () {
     final items = [
       const KmaForecastItem(category: 'TMP', fcstDate: '20260619', fcstTime: '1400', fcstValue: '24'),

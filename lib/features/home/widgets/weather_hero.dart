@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/snow_formatter.dart';
 import '../../../core/utils/weather_icon_mapper.dart';
 import '../../../core/widgets/weather_icon.dart';
 import '../../../data/weather/models/daily_forecast.dart';
@@ -100,6 +101,25 @@ class WeatherHero extends StatelessWidget {
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: palette.pointText),
           ),
         ),
+        if ((today?.snowTotalCm ?? 0) > 0) ...[
+          const SizedBox(height: 7),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+            decoration: BoxDecoration(color: palette.pointBg, borderRadius: BorderRadius.circular(99)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.ac_unit, size: 14, color: palette.pointText),
+                const SizedBox(width: 5),
+                // 단기예보는 지난 시간대를 주지 않으므로 '지금부터 오늘 남은 시간'의 예상치다.
+                Text(
+                  '오늘 예상 적설 ${formatSnowCm(today!.snowTotalCm!)}',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: palette.pointText),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (snapshot.airQuality?.hasAny ?? false) ...[
           const SizedBox(height: 9),
           AirQualityBadge(air: snapshot.airQuality!),

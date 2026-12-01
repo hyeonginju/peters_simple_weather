@@ -10,6 +10,9 @@ class WeatherSnapshot {
   final double precipitationAmount;
   final int precipitationProbability;
 
+  /// 현재 시간대의 1시간 신적설 예보(cm). 눈 예보가 없으면 0.
+  final double snowAmount;
+
   /// 오늘 하루 총 강수량(mm) = 서버가 실측 누적한 값 + 아직 지나지 않은 시간대의
   /// 예보값. mergeTodayPrecipitationTotal 참고.
   final double todayPrecipitationTotal;
@@ -27,6 +30,7 @@ class WeatherSnapshot {
     required this.precipitationAmount,
     required this.precipitationProbability,
     required this.todayPrecipitationTotal,
+    this.snowAmount = 0.0,
     this.humidity,
     this.airQuality,
   });
@@ -39,6 +43,7 @@ class WeatherSnapshot {
         precipitationAmount: (json['precipitationAmount'] as num).toDouble(),
         precipitationProbability: (json['precipitationProbability'] as num).toInt(),
         todayPrecipitationTotal: (json['todayPrecipitationTotal'] as num).toDouble(),
+        snowAmount: (json['snowAmount'] as num?)?.toDouble() ?? 0.0,
         humidity: (json['humidity'] as num?)?.toInt(),
         airQuality: json['airQuality'] == null
             ? null
@@ -52,6 +57,7 @@ class WeatherSnapshot {
         'precipitationAmount': precipitationAmount,
         'precipitationProbability': precipitationProbability,
         'todayPrecipitationTotal': todayPrecipitationTotal,
+        'snowAmount': snowAmount,
         'humidity': humidity,
         'airQuality': airQuality?.toJson(),
       };

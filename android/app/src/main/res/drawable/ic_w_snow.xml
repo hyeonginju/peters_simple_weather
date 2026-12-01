@@ -3,7 +3,11 @@
     android:viewportWidth="48" android:viewportHeight="48">
     <path android:fillColor="#C2C9D4"
         android:pathData="M16,30 a9,9 0 0,1 -1.5,-17.9 a11.5,11.5 0 0,1 22,2.4 a8,8 0 0,1 -1.5,15.5 z"/>
-    <path android:fillColor="#9FB6D8" android:pathData="M15,36 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0z"/>
-    <path android:fillColor="#9FB6D8" android:pathData="M24,38 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0z"/>
-    <path android:fillColor="#9FB6D8" android:pathData="M33,36 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0z"/>
+    <!-- 6갈래 눈송이 3개 (lib/core/widgets/weather_icon.dart의 _drawSnow와 같은 모양) -->
+    <path android:strokeColor="#6F9BE0" android:strokeWidth="1.7" android:strokeLineCap="round"
+        android:pathData="M13.5,33 L13.5,41 M10.04,35 L16.96,39 M10.04,39 L16.96,35"/>
+    <path android:strokeColor="#6F9BE0" android:strokeWidth="1.7" android:strokeLineCap="round"
+        android:pathData="M24,36.8 L24,45.2 M20.36,38.9 L27.64,43.1 M20.36,43.1 L27.64,38.9"/>
+    <path android:strokeColor="#6F9BE0" android:strokeWidth="1.7" android:strokeLineCap="round"
+        android:pathData="M34.5,33 L34.5,41 M31.04,35 L37.96,39 M31.04,39 L37.96,35"/>
 </vector>

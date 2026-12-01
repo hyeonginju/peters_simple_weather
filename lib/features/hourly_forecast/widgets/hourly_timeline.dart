@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
+import '../../../core/utils/snow_formatter.dart';
 import '../../../core/utils/weather_icon_mapper.dart';
 import '../../../core/widgets/weather_icon.dart';
 import '../../../data/weather/models/kma_forecast_item.dart';
@@ -57,7 +58,13 @@ class _HourCell extends StatelessWidget {
           // it shows a precipitation amount (otherwise rain cells overflow).
           SizedBox(
             height: 15,
-            child: isPrecipitating
+            child: entry.snowAmount > 0
+                ? Text(
+                    // 눈이 쌓이는 시간대는 강수량(mm) 대신 신적설(cm)을 보여준다.
+                    formatSnowCm(entry.snowAmount),
+                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: palette.rain),
+                  )
+                : isPrecipitating
                 ? Text(
                     '${entry.precipitationAmount.toStringAsFixed(1)}㎜',
                     style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: palette.rain),

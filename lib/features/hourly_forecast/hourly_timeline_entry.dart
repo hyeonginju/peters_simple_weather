@@ -10,6 +10,7 @@ class HourlyTimelineEntry {
   final PrecipitationType precipitationType;
   final double precipitationAmount;
   final int precipitationProbability;
+  final double snowAmount;
 
   const HourlyTimelineEntry({
     required this.label,
@@ -19,5 +20,6 @@ class HourlyTimelineEntry {
     required this.precipitationType,
     required this.precipitationAmount,
     required this.precipitationProbability,
+    this.snowAmount = 0.0,
   });
 }
