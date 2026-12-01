@@ -64,5 +64,5 @@ class AppColors {
   static const cloudRainB = Color(0xFFA6AEBC);
   static const cloudRainC = Color(0xFFB0B8C6);
   static const rainDrop = Color(0xFF5B86E0);
-  static const snowFlake = Color(0xFF9FB6D8);
+  static const snowFlake = Color(0xFF6F9BE0);
 }

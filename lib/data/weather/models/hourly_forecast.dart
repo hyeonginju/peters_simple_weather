@@ -11,6 +11,9 @@ class HourlyForecast {
   final double precipitationAmount;
   final int precipitationProbability;
 
+  /// 1시간 신적설(cm, 단기예보 SNO). 눈 예보가 없으면 0.
+  final double snowAmount;
+
   const HourlyForecast({
     required this.time,
     required this.temperature,
@@ -18,6 +21,7 @@ class HourlyForecast {
     required this.precipitationType,
     required this.precipitationAmount,
     required this.precipitationProbability,
+    this.snowAmount = 0.0,
   });
 
   /// 디스크 캐시(SWR)용 직렬화. enum은 이름 문자열로 저장하며, 모르는 이름이
@@ -30,6 +34,8 @@ class HourlyForecast {
         precipitationType: PrecipitationType.values.byName(json['precipitationType'] as String),
         precipitationAmount: (json['precipitationAmount'] as num).toDouble(),
         precipitationProbability: (json['precipitationProbability'] as num).toInt(),
+        // 이 필드가 생기기 전 캐시에는 없다 — 0으로 읽고 다음 갱신 때 채운다.
+        snowAmount: (json['snowAmount'] as num?)?.toDouble() ?? 0.0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -39,5 +45,6 @@ class HourlyForecast {
         'precipitationType': precipitationType.name,
         'precipitationAmount': precipitationAmount,
         'precipitationProbability': precipitationProbability,
+        'snowAmount': snowAmount,
       };
 }

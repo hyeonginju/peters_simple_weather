@@ -30,6 +30,7 @@ List<HourlyForecast> interpolateHourlyForecasts(List<HourlyForecastDraft> drafts
       precipitationType: pty,
       precipitationAmount: draft.precipitationAmount ?? 0.0,
       precipitationProbability: draft.precipitationProbability ?? 0,
+      snowAmount: draft.snowAmount ?? 0.0,
     ));
 
     prevSky = sky;

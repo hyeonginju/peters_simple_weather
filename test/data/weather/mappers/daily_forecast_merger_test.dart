@@ -10,6 +10,7 @@ HourlyForecast _hour(
   double temp, {
   int pop = 0,
   double rain = 0,
+  double snow = 0,
   SkyCondition sky = SkyCondition.clear,
 }) {
   return HourlyForecast(
@@ -19,6 +20,7 @@ HourlyForecast _hour(
     precipitationType: PrecipitationType.none,
     precipitationAmount: rain,
     precipitationProbability: pop,
+    snowAmount: snow,
   );
 }
 
@@ -37,6 +39,16 @@ void main() {
       expect(result.single.minTemp, 18);
       expect(result.single.maxTemp, 24);
       expect(result.single.popPercent, 30);
+    });
+
+    test('시간별 신적설을 합산해 하루 예상 적설(cm)을 채움', () {
+      final result = groupDailyFromHourly([
+        _hour(19, 9, -1, snow: 1.0),
+        _hour(19, 10, -1, snow: 0.25),
+        _hour(19, 11, 0),
+      ], now);
+
+      expect(result.single.snowTotalCm, 1.25);
     });
 
     test('오전(0~11)·오후(12~23) 강수확률 최댓값과 하루 총 강수량을 채움', () {

@@ -134,14 +134,26 @@ class _WeatherIconPainter extends CustomPainter {
     }
   }
 
+  /// 구름 아래 눈송이 3개(6갈래 결정). 예전엔 작은 점 3개라 작은 크기(시간별 34px,
+  /// 주간 24px)에서 비/구름과 구분이 안 돼 눈 아이콘으로 읽히지 않았다.
   void _drawSnow(Canvas canvas, double s) {
-    final paint = Paint()..color = AppColors.snowFlake;
-    final r = s * 0.045;
-    final baseY = s * 0.82;
+    final paint = Paint()
+      ..color = AppColors.snowFlake
+      ..strokeWidth = s * 0.035
+      ..strokeCap = StrokeCap.round;
     final centerX = s * 0.5;
-    final gap = s * 0.18;
-    for (var i = 0; i < 3; i++) {
-      canvas.drawCircle(Offset(centerX + (i - 1) * gap, baseY), r, paint);
+    final gap = s * 0.22;
+    final flakes = [
+      (Offset(centerX - gap, s * 0.76), s * 0.085),
+      (Offset(centerX, s * 0.86), s * 0.095),
+      (Offset(centerX + gap, s * 0.76), s * 0.085),
+    ];
+    for (final (center, arm) in flakes) {
+      for (var k = 0; k < 3; k++) {
+        final angle = math.pi / 2 + k * math.pi / 3;
+        final d = Offset(math.cos(angle) * arm, math.sin(angle) * arm);
+        canvas.drawLine(center - d, center + d, paint);
+      }
     }
   }
 

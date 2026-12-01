@@ -1,7 +1,7 @@
 import '../models/kma_forecast_item.dart';
 import '../../../core/utils/pcp_parser.dart';
 
-/// Groups KMA's flat, category-per-row response (TMP/SKY/PTY/POP/PCP each
+/// Groups KMA's flat, category-per-row response (TMP/SKY/PTY/POP/PCP/SNO each
 /// as a separate item for the same fcstDate+fcstTime) into one draft per
 /// hourly slot. Unknown categories are ignored.
 List<HourlyForecastDraft> groupVilageFcstItems(List<KmaForecastItem> items) {
@@ -22,6 +22,8 @@ List<HourlyForecastDraft> groupVilageFcstItems(List<KmaForecastItem> items) {
         draft.precipitationProbability = int.tryParse(item.fcstValue);
       case 'PCP':
         draft.precipitationAmount = parsePrecipitationAmount(item.fcstValue);
+      case 'SNO':
+        draft.snowAmount = parseSnowAmount(item.fcstValue);
     }
   }
 

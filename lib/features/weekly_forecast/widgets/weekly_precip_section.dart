@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../../../core/utils/snow_formatter.dart';
 import '../../../core/utils/weather_icon_mapper.dart';
 import '../../../core/widgets/weather_icon.dart';
 import '../../../data/weather/models/daily_forecast.dart';
@@ -137,14 +138,28 @@ class _PrecipRow extends StatelessWidget {
           Expanded(child: _popText(day.pmPop, palette)),
           SizedBox(
             width: WeeklyPrecipSection._precipColWidth,
-            child: Text(
-              day.precipTotalMm == null ? '–' : '${day.precipTotalMm!.toStringAsFixed(1)}mm',
-              textAlign: TextAlign.right,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: day.precipTotalMm == null ? palette.textFaint : palette.textSecondary,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  day.precipTotalMm == null ? '–' : '${day.precipTotalMm!.toStringAsFixed(1)}mm',
+                  textAlign: TextAlign.right,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: day.precipTotalMm == null ? palette.textFaint : palette.textSecondary,
+                  ),
+                ),
+                if ((day.snowTotalCm ?? 0) > 0)
+                  Text(
+                    '적설 ${formatSnowCm(day.snowTotalCm!)}',
+                    textAlign: TextAlign.right,
+                    maxLines: 1,
+                    overflow: TextOverflow.visible,
+                    softWrap: false,
+                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: palette.rain),
+                  ),
+              ],
             ),
           ),
         ],
