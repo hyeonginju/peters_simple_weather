@@ -1,4 +1,5 @@
 import '../../core/utils/kma_time_scheduler.dart';
+import '../kma/kma_api_exception.dart';
 import '../region/models/region.dart';
 import 'forecast_disk_cache.dart';
 import 'mappers/daily_forecast_merger.dart';
@@ -209,25 +210,33 @@ class WeatherRepository {
       return shortTermDaily;
     }
 
-    try {
-      final tmFc = KmaTimeScheduler.resolveMidTermTmFc(now);
-      // 동시 호출(Future.wait)은 KMA 게이트웨이의 동시/초당 요청 한도를 넘겨
-      // 429를 유발하기 쉬워, 위젯 새로고침의 호출 버스트를 줄이도록 순차 호출한다.
-      final land = await _client.getMidLandFcst(regId: midLandCode, tmFc: tmFc);
-      final ta = await _client.getMidTa(regId: midTaCode, tmFc: tmFc);
+    // 대표 발표가 NO_DATA(03 — 발표 지연·누락)면 직전 발표로 넘어간다
+    // (KmaTimeScheduler.midTermTmFcCandidates 참고). 그 밖의 오류(네트워크·서버)는
+    // 이전 발표로 바꿔 봐야 똑같이 실패하므로 재시도 없이 단기예보만 쓴다.
+    for (final tmFc in KmaTimeScheduler.midTermTmFcCandidates(now)) {
+      try {
+        // 동시 호출(Future.wait)은 KMA 게이트웨이의 동시/초당 요청 한도를 넘겨
+        // 429를 유발하기 쉬워, 위젯 새로고침의 호출 버스트를 줄이도록 순차 호출한다.
+        final land = await _client.getMidLandFcst(regId: midLandCode, tmFc: tmFc);
+        final ta = await _client.getMidTa(regId: midTaCode, tmFc: tmFc);
 
-      final announcementDate = DateTime(
-        int.parse(tmFc.substring(0, 4)),
-        int.parse(tmFc.substring(4, 6)),
-        int.parse(tmFc.substring(6, 8)),
-      );
-      final midTermDaily = convertMidTermForecast(land: land, ta: ta, announcementDate: announcementDate);
+        final announcementDate = DateTime(
+          int.parse(tmFc.substring(0, 4)),
+          int.parse(tmFc.substring(4, 6)),
+          int.parse(tmFc.substring(6, 8)),
+        );
+        final midTermDaily = convertMidTermForecast(land: land, ta: ta, announcementDate: announcementDate);
 
-      return mergeDailyForecasts(shortTermDaily, midTermDaily);
-    } catch (_) {
-      // 중기예보(4~10일)만 죽었을 때는 이미 확보한 단기예보(1~3일)는 그대로
-      // 보여준다 — graceful degradation.
-      return shortTermDaily;
+        return mergeDailyForecasts(shortTermDaily, midTermDaily);
+      } on KmaApiException catch (e) {
+        if (e.resultCode == '03') continue;
+        break;
+      } catch (_) {
+        break;
+      }
     }
+    // 중기예보(4~10일)만 죽었을 때는 이미 확보한 단기예보(1~3일)는 그대로
+    // 보여준다 — graceful degradation.
+    return shortTermDaily;
   }
 }

@@ -62,6 +62,18 @@ void main() {
     });
   });
 
+  group('midTermTmFcCandidates', () {
+    test('낮(당일 06시 대표) → 당일 06시, 전날 18시, 전날 06시 순', () {
+      expect(KmaTimeScheduler.midTermTmFcCandidates(DateTime(2026, 12, 2, 11, 10)),
+          ['202612020600', '202612011800', '202612010600']);
+    });
+
+    test('새벽(전날 18시 대표) → 전날 18시, 전날 06시, 그 전날 18시 순', () {
+      expect(KmaTimeScheduler.midTermTmFcCandidates(DateTime(2026, 12, 2, 3, 0)),
+          ['202612011800', '202612010600', '202611301800']);
+    });
+  });
+
   group('resolveMidTermTmFc', () {
     test('06시 15분(10분 이상) → 당일 06시 발표', () {
       expect(KmaTimeScheduler.resolveMidTermTmFc(DateTime(2026, 6, 19, 6, 15)), '202606190600');

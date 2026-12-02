@@ -43,6 +43,36 @@ class KmaTimeScheduler {
     return '${result.baseDate}${result.baseTime}';
   }
 
+  /// [resolveMidTermTmFc]가 고른 발표부터 시작해 직전 발표들을 최신순으로 나열한
+  /// 조회 후보(기본 3개: 대표 발표 + 그 이전 두 발표).
+  ///
+  /// 기상청이 발표를 늦게 올리거나 아예 누락하면 그 tmFc는 NO_DATA(03)를 돌려준다.
+  /// 실제로 2026-12-02 06시 발표가 11시가 넘도록 NO_DATA여서 주간 예보가 단기
+  /// 3일치만 남았다 — 대표 발표가 없으면 직전 발표로 넘어가 4~10일을 채운다.
+  /// 직전 18시 발표는 '4일 후' 필드가 없지만 발표일이 하루 이르므로 그 day5가
+  /// 곧 오늘 기준 D+4라 구멍이 생기지 않는다.
+  static List<String> midTermTmFcCandidates(DateTime now, {int count = 3}) {
+    final first = resolveMidTermTmFc(now);
+    var date = DateTime(
+      int.parse(first.substring(0, 4)),
+      int.parse(first.substring(4, 6)),
+      int.parse(first.substring(6, 8)),
+    );
+    var hour = int.parse(first.substring(8, 10));
+
+    final result = <String>[first];
+    while (result.length < count) {
+      if (hour == 18) {
+        hour = 6;
+      } else {
+        hour = 18;
+        date = date.subtract(const Duration(days: 1));
+      }
+      result.add('${_formatDate(date)}${_formatTime(hour)}');
+    }
+    return result;
+  }
+
   static ({String baseDate, String baseTime}) _resolveFromHours(
     DateTime now,
     int effectiveHour,

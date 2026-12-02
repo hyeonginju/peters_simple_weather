@@ -14,9 +14,14 @@ class _RoutedFakeAdapter implements HttpClientAdapter {
     this.failingEndpoints = const {},
     this.precipAccumulatedRn = 0.0,
     this.precipIsFirstDay = false,
+    this.noDataMidTmFcs = const {},
   });
 
   final Set<String> failingEndpoints;
+
+  /// 이 tmFc로 온 중기예보 요청은 NO_DATA(03)로 응답한다(발표 지연·누락 재현).
+  final Set<String> noDataMidTmFcs;
+  final List<String> midTmFcsRequested = [];
   final double precipAccumulatedRn;
   final bool precipIsFirstDay;
   int requestCount = 0;
@@ -57,15 +62,18 @@ class _RoutedFakeAdapter implements HttpClientAdapter {
         ],
       );
     } else if (options.path.contains('mid-land-fcst')) {
+      final tmFc = options.queryParameters['tmFc'] as String;
+      midTmFcsRequested.add(tmFc);
       body = _envelope(
-        ok: !failingEndpoints.contains('getMidLandFcst'),
+        ok: !failingEndpoints.contains('getMidLandFcst') && !noDataMidTmFcs.contains(tmFc),
         item: [
           {'regId': 'mid-land', 'rnSt4Am': 20, 'rnSt4Pm': 30},
         ],
       );
     } else if (options.path.contains('mid-ta')) {
       body = _envelope(
-        ok: !failingEndpoints.contains('getMidTa'),
+        ok: !failingEndpoints.contains('getMidTa') &&
+            !noDataMidTmFcs.contains(options.queryParameters['tmFc'] as String),
         item: [
           {'regId': 'mid-ta', 'taMin4': 17, 'taMax4': 26},
         ],
@@ -178,6 +186,18 @@ void main() {
       isA<ForecastSuccess>()
           .having((r) => r.daily.length, 'daily.length', 1)
           .having((r) => r.snapshot.temperature, 'snapshot.temperature', 23.5),
+    );
+  });
+
+  test('대표 중기 발표가 NO_DATA면 직전 발표로 넘어가 4~10일을 채움', () async {
+    final adapter = _RoutedFakeAdapter(noDataMidTmFcs: {'202606190600'});
+    final repository = WeatherRepository(client: KmaApiClient(dio: Dio()..httpClientAdapter = adapter));
+    final result = await repository.fetch(_region, now: now);
+
+    expect(adapter.midTmFcsRequested, ['202606190600', '202606181800']);
+    expect(
+      result,
+      isA<ForecastSuccess>().having((r) => r.daily.length, 'daily.length', 2),
     );
   });
 
