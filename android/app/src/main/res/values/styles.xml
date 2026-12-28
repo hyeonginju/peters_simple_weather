@@ -29,10 +29,14 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">#B3FFFFFF</item>
         <item name="android:textSize">11sp</item>
+        <item name="android:includeFontPadding">false</item>
     </style>
     <style name="WidgetHourIcon">
         <item name="android:layout_width">22dp</item>
         <item name="android:layout_height">22dp</item>
+        <!-- Weight on a fixed height: only shrinks the icon when the widget is
+             too short, so the temp below it is never cut off. -->
+        <item name="android:layout_weight">1</item>
         <item name="android:layout_marginTop">4dp</item>
         <item name="android:layout_marginBottom">4dp</item>
         <item name="android:contentDescription">@null</item>
@@ -42,6 +46,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">13sp</item>
+        <item name="android:includeFontPadding">false</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -58,10 +63,12 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">#B3FFFFFF</item>
         <item name="android:textSize">10sp</item>
+        <item name="android:includeFontPadding">false</item>
     </style>
     <style name="WidgetHourIconS">
         <item name="android:layout_width">18dp</item>
         <item name="android:layout_height">18dp</item>
+        <item name="android:layout_weight">1</item>
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:layout_marginBottom">2dp</item>
         <item name="android:contentDescription">@null</item>
@@ -71,6 +78,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">12sp</item>
+        <item name="android:includeFontPadding">false</item>
         <item name="android:textStyle">bold</item>
     </style>
 </resources>
