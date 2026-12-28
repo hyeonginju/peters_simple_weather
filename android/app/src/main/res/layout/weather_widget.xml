@@ -17,7 +17,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="14dp">
 
         <!-- top row: region + update time + refresh -->
         <LinearLayout
@@ -74,16 +75,14 @@
             android:id="@+id/widget_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:clipChildren="false">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="10dp"
-                android:clipChildren="false">
+                android:layout_marginTop="6dp">
 
                 <ImageView
                     android:id="@+id/w_icon"
@@ -92,39 +91,40 @@
                     android:src="@drawable/ic_w_sun"
                     android:contentDescription="@null" />
 
-                <!-- w_temp alone defines this frame's size; w_humidity overlays
-                     the temp's top font padding (gravity=top) instead of stacking
-                     above it, so it adds zero height — stacking it in flow grew
-                     the row and pushed the hourly strip past the widget's fixed
-                     launcher-cell height. w_humidity is pulled up further with a
-                     negative marginTop into the row's own marginTop gap above, so
-                     it clears the temp glyphs instead of overlapping them —
-                     clipChildren=false on this frame and the row keeps that from
-                     being clipped. -->
-                <FrameLayout
+                <!-- Same structure as weather_widget_small.xml: normal flow only,
+                     nothing drawn outside its parent, digits autosize to fit. -->
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:clipChildren="false">
-
-                    <TextView
-                        android:id="@+id/w_temp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="#FFFFFF"
-                        android:textSize="44sp"
-                        android:text="" />
+                    android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/w_humidity"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="top"
-                        android:layout_marginTop="-14dp"
+                        android:includeFontPadding="false"
+                        android:singleLine="true"
                         android:textColor="#BFFFFFFF"
                         android:textSize="12sp"
                         android:text="" />
-                </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/w_temp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="12sp"
+                        android:autoSizeMaxTextSize="44sp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:singleLine="true"
+                        android:textColor="#FFFFFF"
+                        android:textSize="44sp"
+                        android:text="" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -167,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 android:weightSum="5">
 
                 <LinearLayout style="@style/WidgetHourSlot">
@@ -220,6 +220,6 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_gravity="top|end"
-        android:layout_marginTop="9dp"
+        android:layout_marginTop="5dp"
         android:layout_marginEnd="9dp" />
 </FrameLayout>
